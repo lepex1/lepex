@@ -31,7 +31,7 @@
 
 <h3><a name="about"></a><img src=".github/assets/h-about.svg" alt="О проекте" width="100%"></h3>
 
-Мой личный сайт с проектами и вещами, которые мне нравятся. Статус в Discord тянется через Lanyard. Под ссылками карточка fastfetch с конфигурацией моих устройств: ПК, S24 Ultra и POCO X3 Pro.
+Мой личный сайт с проектами и вещами, которые мне нравятся. Статус в Discord тянется через Lanyard. Под ссылками карточка «Мои устройства» с конфигурацией: ПК, S24 Ultra и POCO X3 Pro.
 
 | Параметр | Значение |
 |---|---|
@@ -48,14 +48,14 @@
   <img src=".github/assets/features.svg" alt="Три карточки: портфолио, всячина, без фреймворков" width="100%">
 </p>
 
-- [**Портфолио**](https://lepex.vercel.app/portfolio/) — проверка публичных VPN-подписок, генератор градиентного текста, конвертер изображений и видео в GIF для Telegram, а ещё база команд CASSIE.
+- [**Портфолио**](https://lepex.vercel.app/portfolio/) — проверка публичных VPN-подписок, генератор градиентного текста, конвертер изображений и видео в гиф для Telegram, а ещё база команд CASSIE.
 - [**Разное**](https://lepex.vercel.app/portfolio/misc/) — релизы, PDF-справочники и другие материалы.
 - **Без фреймворков.** Сайт написан на HTML, CSS и ES-модулях, сборка только склеивает и минифицирует файлы.
 
 <h3><a name="screenshot"></a><img src=".github/assets/h-screenshot.svg" alt="Скриншот" width="100%"></h3>
 
 <p align="center">
-  <img src="assets/screenshot.ru.png" alt="Главная страница lepex.vercel.app по-русски: профиль, статус Discord, ссылки и карточка fastfetch с конфигурацией ПК" width="100%">
+  <img src="assets/screenshot.ru.png" alt="Главная страница lepex.vercel.app по-русски: профиль, статус Discord, ссылки и карточка «Мои устройства» с конфигурацией ПК" width="100%">
   <br>
   <img src=".github/assets/shot-home.svg" alt="Главная" width="240">
 </p>

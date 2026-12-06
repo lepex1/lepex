@@ -1,30 +1,3 @@
-// USDT copy button on the subtitles page; called from DOMContentLoaded there.
-// Removed in the 61a2867 refactor as "dead code", which threw a ReferenceError
-// before loadPortfolio() and left the works grid empty.
-async function initializeUSDT() {
-    const copyBtn = document.getElementById('copy-usdt-btn');
-    const addressEl = document.getElementById('usdt-address');
-    if (!copyBtn || !addressEl) return;
-
-    copyBtn.addEventListener('click', async () => {
-        const address = addressEl.textContent.trim();
-        try {
-            await navigator.clipboard.writeText(address);
-            const icon = copyBtn.querySelector('.material-symbols-outlined');
-            if (icon) {
-                icon.textContent = 'done';
-                icon.style.color = '#26A17B';
-                setTimeout(() => {
-                    icon.textContent = 'content_copy';
-                    icon.style.color = '';
-                }, 2000);
-            }
-        } catch (err) {
-            console.error('Copy failed:', err);
-        }
-    });
-}
-
 function sanitizeUrl(url) {
     if (!url) return '';
     const dangerous = /^(javascript|data|vbscript):/i;

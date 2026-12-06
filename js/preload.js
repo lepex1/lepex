@@ -29,4 +29,95 @@
             if (meta) meta.setAttribute('content', colors[ti]);
         }
     }
+
+    // Boot overlay, first visit of the session only. The markup sits in each page
+    // right after <body> and is hidden unless .is-booting is set here, so a broken
+    // script can never leave a visitor staring at a blank overlay. See .boot in shared.css.
+    let booting = true;
+    try {
+        booting = !sessionStorage.getItem('lepexBooted');
+    } catch (e) {
+        booting = false;
+    }
+    if (!booting) {
+        document.addEventListener('DOMContentLoaded', () => {
+            const overlay = document.getElementById('boot');
+            if (overlay) overlay.remove();
+        }, { once: true });
+        return;
+    }
+
+    h.classList.add('is-booting');
+    // Watchdog: whatever happens below, the page opens after 3.5 s.
+    window.setTimeout(() => h.classList.remove('is-booting'), 3500);
+
+    const MIN_MS = 400;
+    // Google Fonts can be slow or blocked; never hold the page for them longer than this.
+    const MAX_MS = 2500;
+    const started = performance.now();
+    const GIFS = [
+        '/assets/previews/gif-themes/ursa.gif',
+        '/assets/previews/gif-themes/brew.gif',
+        '/assets/previews/gif-themes/fura.gif',
+        '/assets/previews/gif-themes/storm.gif',
+        '/assets/previews/gif-themes/invoker.gif',
+        '/assets/previews/gif-themes/meepo.gif',
+        '/assets/previews/gif-themes/bh.gif',
+        '/assets/previews/gif-themes/axe.gif'
+    ];
+
+    function preloadImages(urls) {
+        return Promise.all(urls.map((url) => new Promise((resolve) => {
+            const img = new Image();
+            img.onload = img.onerror = resolve;
+            img.src = url;
+        })));
+    }
+
+    function fontsReady() {
+        if (!document.fonts) return Promise.resolve();
+        // Fonts load lazily, per glyph: ask for the icon ligatures this page actually
+        // uses, otherwise the icons would still pop in after the overlay is gone.
+        const icons = Array.from(document.querySelectorAll('.material-symbols-outlined'))
+            .map((el) => el.textContent.trim())
+            .filter(Boolean)
+            .join(' ');
+        return Promise.all([
+            document.fonts.ready,
+            document.fonts.load('1em "Satoshi"', 'lepex'),
+            document.fonts.load('24px "Material Symbols Outlined"', icons)
+        ]).catch(() => {});
+    }
+
+    function pageReady() {
+        return new Promise((resolve) => {
+            if (document.readyState === 'complete') resolve();
+            else window.addEventListener('load', resolve, { once: true });
+        });
+    }
+
+    function finish() {
+        const overlay = document.getElementById('boot');
+        try { sessionStorage.setItem('lepexBooted', '1'); } catch (e) {}
+        if (!overlay) {
+            h.classList.remove('is-booting');
+            return;
+        }
+        overlay.classList.add('is-done');
+        const done = () => {
+            h.classList.remove('is-booting');
+            overlay.remove();
+        };
+        overlay.addEventListener('transitionend', done, { once: true });
+        window.setTimeout(done, 450);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        Promise.race([
+            Promise.all([fontsReady(), pageReady(), preloadImages(GIFS)]),
+            new Promise((resolve) => window.setTimeout(resolve, MAX_MS))
+        ]).then(() => {
+            window.setTimeout(finish, Math.max(0, MIN_MS - (performance.now() - started)));
+        });
+    }, { once: true });
 })();

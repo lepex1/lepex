@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <script src="/js/preload.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Img2TgGif — convert an image to a Telegram-optimized looping MP4 right in the browser">
+    <meta name="description" content="Img2TgGif — convert an image or a video into a Telegram-optimized looping MP4 right in the browser">
     <meta name="author" content="lepex">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="lepex">
     <link rel="canonical" href="https://lepex.vercel.app/portfolio/img2tggif/">
     <meta property="og:url" content="https://lepex.vercel.app/portfolio/img2tggif/">
-    <meta property="og:title" content="Img2TgGif — image to Telegram GIF">
-    <meta property="og:description" content="Convert an image to a Telegram-optimized looping MP4 right in the browser.">
+    <meta property="og:title" content="Img2TgGif — images and videos to Telegram GIF">
+    <meta property="og:description" content="Convert an image or a video into a Telegram-optimized looping MP4 right in the browser.">
     <meta property="og:image" content="https://lepex.vercel.app/assets/og/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" id="theme-color-meta" content="#141218">
@@ -32,6 +32,10 @@
     <link rel="stylesheet" href="css/img2tggif.css">
 </head>
 <body>
+    <div class="boot" id="boot" aria-hidden="true">
+        <span class="boot-wordmark">lepex</span>
+        <span class="boot-bar"></span>
+    </div>
 
     <header class="md3-top-app-bar">
         <div class="md3-top-bar-container">
@@ -60,7 +64,7 @@
                 <div class="card-icon-wrapper">
                     <span class="material-symbols-outlined card-main-icon">gif_box</span>
                 </div>
-                <h2 class="card-title i18n-container"><span class="lang-ru">Конвертер картинки в телеграм гиф</span><span class="lang-en">Image to Telegram GIF Converter</span></h2>
+                <h2 class="card-title i18n-container"><span class="lang-ru">Конвертер изображений и видео в телеграм-гиф</span><span class="lang-en">Image &amp; Video to Telegram GIF Converter</span></h2>
 
                 <!-- Drop Zone -->
                 <div class="tg-drop-zone" id="dropZone" role="button" tabindex="0">
@@ -138,7 +142,6 @@
             <p class="footer-text">lepex &copy; <span id="year"></span></p>
 <p class="footer-email i18n-container"><span class="lang-ru">Почта: <a href="mailto:lepexmail@gmail.com">lepexmail@gmail.com</a></span><span class="lang-en">Email: <a href="mailto:lepexmail@gmail.com">lepexmail@gmail.com</a></span></p>
 
-            <p class="footer-credit i18n-container"><span class="lang-ru">Дизайн вдохновлён <a href='https://github.com/h6rd/Dota2PornFxWeb' target='_blank' rel='noopener'>Dota2PornFxWeb</a> от hrdq. Цветовые схемы, гифки и хедер позаимствованы оттуда же.</span><span class="lang-en">Design inspired by <a href='https://github.com/h6rd/Dota2PornFxWeb' target='_blank' rel='noopener'>Dota2PornFxWeb</a> by hrdq. Color schemes, GIFs and header borrowed from there.</span></p>
         </footer>
     </div>
 

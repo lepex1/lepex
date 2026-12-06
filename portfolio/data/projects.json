@@ -43,8 +43,8 @@
     "date": "2026-06-15",
     "title": "Img2TgGif",
     "titleRu": "Img2TgGif",
-    "desc": "Image to Telegram GIF converter",
-    "descRu": "Конвертер картинок в гиф для телеграма",
+    "desc": "Image and video to Telegram GIF converter",
+    "descRu": "Конвертер изображений и видео в гиф для телеграма",
     "link": "/portfolio/img2tggif/",
     "tags": [
       "Tool",

@@ -287,30 +287,6 @@ html[data-lang="en"] .portfolio-section-header .i18n-container > .lang-en {
     gap: 0.75rem;
 }
 
-.support-card .usdt-address {
-    width: 100%;
-    font-family: ui-monospace, 'Consolas', 'Courier New', monospace;
-    font-size: 0.75rem;
-    color: var(--md-sys-color-on-surface);
-    word-break: break-all;
-    background-color: var(--md-sys-color-surface-container-high);
-    padding: 0.5rem 0.75rem;
-    border-radius: var(--md-shape-corner-small);
-    border: 1px solid var(--md-sys-color-outline-variant);
-    user-select: all;
-    -webkit-user-select: all;
-}
-
-.support-card .usdt-title {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--md-sys-color-on-surface-variant);
-}
-
-.support-card .md3-icon-button {
-    margin-top: 0.25rem;
-}
-
 .contact-bento-card {
     align-items: flex-start;
     text-align: left;
@@ -326,10 +302,6 @@ html[data-lang="en"] .portfolio-section-header .i18n-container > .lang-en {
 .contact-bento-card .contact-cta span:not(.material-symbols-outlined) {
     overflow-wrap: anywhere;
     min-width: 0;
-}
-
-.usdt-title.i18n-container {
-    display: inline;
 }
 
 .md3-portfolio-section {
@@ -584,9 +556,7 @@ html[data-lang="en"] .portfolio-section-header .i18n-container > .lang-en {
 .card-title.i18n-container > .lang-ru,
 .card-title.i18n-container > .lang-en,
 .card-text.i18n-container > .lang-ru,
-.card-text.i18n-container > .lang-en,
-.usdt-title.i18n-container > .lang-ru,
-.usdt-title.i18n-container > .lang-en {
+.card-text.i18n-container > .lang-en {
     text-align: inherit;
 }
 
@@ -672,9 +642,6 @@ html[data-lang="en"] .portfolio-section-header .i18n-container > .lang-en {
     }
     .card-text {
         font-size: 0.85rem;
-    }
-    .support-card .usdt-address {
-        font-size: 0.7rem;
     }
 }
 

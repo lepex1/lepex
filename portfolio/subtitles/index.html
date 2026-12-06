@@ -34,6 +34,10 @@
     <link rel="stylesheet" href="/css/portfolio.css">
 </head>
 <body>
+    <div class="boot" id="boot" aria-hidden="true">
+        <span class="boot-wordmark">lepex</span>
+        <span class="boot-bar"></span>
+    </div>
 
     <!-- MD3 TOP APP BAR -->
     <header class="md3-top-app-bar">
@@ -121,16 +125,16 @@
                             <p class="card-text i18n-container"><span class="lang-ru">Сейчас услуги бесплатны. Взамен — указать авторство и ссылку на этот сайт в видео.</span><span class="lang-en">The service is free. In return, credit me and link this site in your video.</span></p>
                         </div>
 
-                        <!-- SUPPORT CARD (1 Column Wide) -->
+                        <!-- GRATITUDE CARD (1 Column Wide) -->
                         <div class="md3-bento-card info-card support-card">
                             <div class="card-icon-wrapper">
-                                <span class="material-symbols-outlined card-main-icon">paid</span>
+                                <span class="material-symbols-outlined card-main-icon">volunteer_activism</span>
                             </div>
-                            <span class="usdt-title i18n-container"><span class="lang-ru">Поддержать (USDT TRC20):</span><span class="lang-en">Support (USDT TRC20):</span></span>
-                            <code class="usdt-address" id="usdt-address">TAZrs2kc58Em85Kuynu3wq5c3K7VDVy3Zd</code>
-                            <button class="md3-icon-button" id="copy-usdt-btn" aria-label="Copy address" title="Copy address">
-                                <span class="material-symbols-outlined">content_copy</span>
-                            </button>
+                            <h2 class="card-title i18n-container"><span class="lang-ru">Благодарность</span><span class="lang-en">Thanks</span></h2>
+                            <p class="card-text i18n-container">
+                                <span class="lang-ru">Если захочешь отблагодарить — напиши. Способ благодарности обсудим лично.</span>
+                                <span class="lang-en">If you want to thank me, write to me. We'll settle on a way personally.</span>
+                            </p>
                         </div>
 
                     </div>
@@ -154,7 +158,6 @@
                 <p class="footer-text">lepex &copy; <span id="year"></span></p>
 <p class="footer-email i18n-container"><span class="lang-ru">Почта: <a href="mailto:lepexmail@gmail.com">lepexmail@gmail.com</a></span><span class="lang-en">Email: <a href="mailto:lepexmail@gmail.com">lepexmail@gmail.com</a></span></p>
 
-                <p class="footer-credit i18n-container"><span class="lang-ru">Дизайн вдохновлён <a href='https://github.com/h6rd/Dota2PornFxWeb' target='_blank' rel='noopener'>Dota2PornFxWeb</a> от hrdq. Цветовые схемы, гифки и хедер позаимствованы оттуда же.</span><span class="lang-en">Design inspired by <a href='https://github.com/h6rd/Dota2PornFxWeb' target='_blank' rel='noopener'>Dota2PornFxWeb</a> by hrdq. Color schemes, GIFs and header borrowed from there.</span></p>
             </footer>
         </div>
 
@@ -167,7 +170,6 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             initializeGifTheme();
-            initializeUSDT();
             initializeVideoModal();
             loadPortfolio();
         });
