@@ -31,7 +31,7 @@
 
 <h3><a name="about"></a><img src=".github/assets/h-about.en.svg" alt="About" width="100%"></h3>
 
-My personal site for projects and things I like. It shows my current Discord activity through Lanyard. Below the links there is a fastfetch card with my devices' specs: a PC, an S24 Ultra and a POCO X3 Pro.
+My personal site for projects and things I like. The Discord status comes from Lanyard. Under the links is a fastfetch card with my devices' specs: a PC, an S24 Ultra and a POCO X3 Pro.
 
 | Parameter | Value |
 |---|---|
@@ -48,9 +48,9 @@ My personal site for projects and things I like. It shows my current Discord act
   <img src=".github/assets/features.en.svg" alt="Three cards: portfolio, misc, no frameworks" width="100%">
 </p>
 
-- [**Portfolio**](https://lepex.vercel.app/portfolio/) — public VPN subscription checks, a gradient text generator, an image and video to GIF converter for Telegram and the CASSIE command set.
+- [**Portfolio**](https://lepex.vercel.app/portfolio/) — public VPN subscription checks, a gradient text generator, an image and video to GIF converter for Telegram, plus the CASSIE command set.
 - [**Misc**](https://lepex.vercel.app/portfolio/misc/) — releases, PDF handbooks and other materials.
-- **No frameworks.** The site uses vanilla HTML, CSS and ES modules. The build only bundles and minifies the files.
+- **No frameworks.** The site is hand-written HTML, CSS and ES modules; the build only bundles and minifies them.
 
 <h3><a name="screenshot"></a><img src=".github/assets/h-screenshot.en.svg" alt="Screenshot" width="100%"></h3>
 
@@ -69,7 +69,7 @@ npm install
 npm run dev
 ```
 
-Build with `npm run build`; the output lands in `dist/`.
+`npm run build` writes the site to `dist/`.
 
 <h3><a name="thanks"></a><img src=".github/assets/h-thanks.en.svg" alt="Thanks" width="100%"></h3>
 
