@@ -76,8 +76,8 @@
 
     function fontsReady() {
         if (!document.fonts) return Promise.resolve();
-        // Fonts load lazily, per glyph: ask for the icon ligatures this page actually
-        // uses, otherwise the icons would still pop in after the overlay is gone.
+        // Both fonts are self-hosted; icons come from a small subset file that is
+        // preloaded in <head> and hidden by font-display:block until it is ready.
         const icons = Array.from(document.querySelectorAll('.material-symbols-outlined'))
             .map((el) => el.textContent.trim())
             .filter(Boolean)

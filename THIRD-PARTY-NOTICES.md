@@ -19,7 +19,7 @@ This list covers everything in the repository that is not mine and the terms it 
 | Компонент | Лицензия | Где |
 |---|---|---|
 | [Satoshi](https://www.fontshare.com/fonts/satoshi) (Indian Type Foundry) | бесплатная лицензия для личного использования | `fonts/satoshi.woff2` |
-| [Material Symbols](https://fonts.google.com/icons) (Google) | Apache License 2.0 | подключается с Google Fonts, в репозитории не лежит |
+| [Material Symbols](https://fonts.google.com/icons) (Google) | Apache License 2.0 | локальный сабсет `fonts/material-symbols-subset.woff2`, текст лицензии — `fonts/LICENSE-Material-Symbols.txt` |
 
 Satoshi используется только для этого личного сайта. Для коммерческого проекта нужна отдельная лицензия у Indian Type Foundry.
 
