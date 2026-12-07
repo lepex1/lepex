@@ -125,7 +125,7 @@
     min-height: 100px;
 }
 
-.md3-discord__activity-skeleton {
+.md3-discord__activity-empty {
     font-size: 0.85rem;
     color: var(--md-sys-color-on-surface-variant);
 }

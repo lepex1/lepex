@@ -114,8 +114,13 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+        // discord.js starts its Lanyard request as soon as it runs and resolves
+        // this promise once the avatar and activity art are decoded. Waiting on
+        // it here means the card is already filled in when the overlay fades.
+        // On pages without the card the global is undefined.
+        const discord = window.__discordReady || Promise.resolve();
         Promise.race([
-            Promise.all([fontsReady(), pageReady(), preloadImages(GIFS)]),
+            Promise.all([fontsReady(), pageReady(), preloadImages(GIFS), discord]),
             new Promise((resolve) => window.setTimeout(resolve, MAX_MS))
         ]).then(() => {
             window.setTimeout(finish, Math.max(0, MIN_MS - (performance.now() - started)));

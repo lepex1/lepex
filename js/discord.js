@@ -2,24 +2,9 @@ const DISCORD_ID = '912749532062830703';
 let lanyardSocket = null;
 let heartbeatInterval = null;
 let reconnectTimeout = null;
+let lastDiscordData = null;
 
-const DISCORD_CACHE_KEY = 'lepex:discord';
 const DISCORD_AVATAR_KEY = 'lepex:discord-avatar';
-
-function loadDiscordCache() {
-    try {
-        const raw = localStorage.getItem(DISCORD_CACHE_KEY);
-        return raw ? JSON.parse(raw) : null;
-    } catch {
-        return null;
-    }
-}
-
-function saveDiscordCache(data) {
-    try {
-        localStorage.setItem(DISCORD_CACHE_KEY, JSON.stringify(data));
-    } catch {}
-}
 
 function cacheAvatarDataUrl(url) {
     if (!url) return;
@@ -35,25 +20,42 @@ function cacheAvatarDataUrl(url) {
         .catch(() => {});
 }
 
+function imageReady(img) {
+    if (!img || (img.complete && img.naturalWidth > 0)) return Promise.resolve();
+    return new Promise((resolve) => {
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+    });
+}
+
 async function initializeDiscord() {
-    const cached = loadDiscordCache();
-    if (cached) {
-        renderDiscord(cached);
-    }
+    let data = null;
 
     try {
         const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`);
         const body = await res.json();
-        if (body.success) {
-            renderDiscord(body.data);
-            saveDiscordCache(body.data);
-        }
+        if (body.success) data = body.data;
     } catch {
         console.warn('Initial Lanyard REST fetch failed, relying on WebSocket');
     }
 
+    if (data) {
+        renderDiscord(data);
+        // The boot overlay waits for this promise, so the avatar and the activity
+        // art are already in place when it fades out.
+        const card = document.getElementById('discordCard');
+        if (card) {
+            await Promise.all(Array.from(card.querySelectorAll('img')).map(imageReady));
+        }
+    }
+
     connectLanyardWS();
+    return data;
 }
+
+// Started before DOMContentLoaded so js/preload.js can fold this wait into the
+// first-visit overlay; on other pages the script is not loaded at all.
+window.__discordReady = initializeDiscord();
 
 function connectLanyardWS() {
     if (reconnectTimeout) {
@@ -91,7 +93,6 @@ function connectLanyardWS() {
             if (msg.op === 0) {
             if (msg.t === 'INIT_STATE' || msg.t === 'PRESENCE_UPDATE') {
                 renderDiscord(msg.d);
-                saveDiscordCache(msg.d);
             }
             }
         } catch (err) {
@@ -135,6 +136,7 @@ function formatTime(ms) {
 }
 
 function renderDiscord(data) {
+    lastDiscordData = data;
     const avatar = document.getElementById('discordAvatar');
     const status = document.getElementById('discordStatus');
     const username = document.getElementById('discordUsername');
@@ -167,7 +169,7 @@ function renderDiscord(data) {
         block.innerHTML = `
             <div class="discord-activity__header">${currentLanguage === 'ru' ? 'Слушает Spotify' : 'Listening to Spotify'}</div>
             <div class="discord-activity__body">
-                <img src="${spotify.album_art_url}" alt="${escapeHtml(spotify.album)} — ${currentLanguage === 'ru' ? 'обложка альбома' : 'album art'}" class="discord-activity__art" loading="lazy">
+                <img src="${spotify.album_art_url}" alt="${escapeHtml(spotify.album)} — ${currentLanguage === 'ru' ? 'обложка альбома' : 'album art'}" class="discord-activity__art">
                 <div class="discord-activity__details">
                     <span class="discord-activity__title"><span class="material-symbols-outlined md-icon--inline">music_note</span>${escapeHtml(spotify.song)}</span>
                     <span class="discord-activity__artist"><span class="material-symbols-outlined md-icon--inline">mic</span>${escapeHtml(spotify.artist)}</span>
@@ -189,7 +191,7 @@ function renderDiscord(data) {
                 ? `https://media.discordapp.net/external/${active.assets.large_image.replace('mp:external/', '')}`
                 : `https://cdn.discordapp.com/app-assets/${active.application_id}/${active.assets.large_image}.png`;
             const tooltip = active.assets.large_text ? ` title="${escapeHtml(active.assets.large_text)}"` : '';
-            iconHtml = `<img src="${img}" alt="" class="discord-activity__art" loading="lazy" onerror="this.style.display='none'"${tooltip}>`;
+            iconHtml = `<img src="${img}" alt="" class="discord-activity__art" onerror="this.style.display='none'"${tooltip}>`;
         } else {
             const initials = active.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
             iconHtml = `<div class="discord-activity__art-initials">${initials}</div>`;
@@ -253,7 +255,7 @@ function renderDiscord(data) {
         activityBlocks.forEach(block => activity.appendChild(block));
     } else {
         const emptyMessage = currentLanguage === 'ru' ? 'Нет активности' : 'No activity';
-        activity.innerHTML = '<div class="md3-discord__activity-skeleton">' + emptyMessage + '</div>';
+        activity.innerHTML = '<div class="md3-discord__activity-empty">' + emptyMessage + '</div>';
     }
 
     updateAllProgress();
@@ -296,8 +298,7 @@ function updateAllProgress() {
 }
 
 function updateDiscordLanguage() {
-    const cached = loadDiscordCache();
-    if (cached) {
-        renderDiscord(cached);
+    if (lastDiscordData) {
+        renderDiscord(lastDiscordData);
     }
 }
