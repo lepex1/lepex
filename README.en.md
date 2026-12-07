@@ -38,7 +38,7 @@ My personal site for projects and things I like. The Discord status comes from L
 | Browsers | current Chrome, Edge, Firefox, Safari |
 | Viewports | 375 px to 1920 px; grids reflow to 1 / 2 / 3 columns |
 | Frameworks | none: hand-written HTML, CSS and ES modules |
-| External dependencies | only the Material Symbols icon font (Google Fonts); Satoshi ships locally |
+| External dependencies | no libraries; both fonts (Satoshi and a Material Symbols subset) ship in the repo |
 | Build | Vite 6, Node 22 |
 | Hosting | Vercel, serving static files from `dist/` |
 

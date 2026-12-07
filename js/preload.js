@@ -52,7 +52,8 @@
     window.setTimeout(() => h.classList.remove('is-booting'), 3500);
 
     const MIN_MS = 400;
-    // Google Fonts can be slow or blocked; never hold the page for them longer than this.
+    // A hard cap: a slow network or a stalled request must never hold the page
+    // behind the overlay.
     const MAX_MS = 2500;
     const started = performance.now();
     const GIFS = [
