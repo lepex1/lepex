@@ -70,12 +70,6 @@
 > cassieadvanced custom false 25 <size=0>.</size> <size=0>.</size> <size=0>.</size> <size=0>.</size> <split> <size=25>Лимит ресурсов исчерпан. Угроза не устранена. Вы <color=#800000>не справляетесь.</color> Объект признан <color=#800000>потерянным.</color></size> <split> <size=25>Запущен процесс активации протокола <color=#800000>«Мёртвая р̵у̶к̷а̑».</color></size><size=0> $pitch_0.4 .g4 $pitch_0.5 .g4 $pitch_1 . attention critical failure . personnel unable to contain threat . $pitch_0.9 site 02 is now a lost cause . initializing dead man sequence . $pitch_0.5 .g4 $pitch_0.4 .g4
 > ```
 
-> [!danger] DMM
-> **Протокол "Новая земля"**
-> ```text
-> cassieadvanced custom false 71 <size=0>.</size> <size=0>.</size> <size=0>.</size> <size=0>.</size> <split> <size=25>В связи с неизбежной утратой текущего объекта, инициирован сценарий полной перезагрузки периметра: <color=#2E7D32>«Новая Земля».</color></size> <split> <size=25>Статус Зоны-02: <color=#800000>ПОЛНАЯ БЛОКИРОВКА И ПЕРЕРОЖДЕНИЕ</color></size> <split> <size=25>– Все двери и гермоворота заперты и полностью заблокированы для предотвращения утечки аномалий.</size> <split> <size=25>– Инициирована <color=#800000>детонация Альфа-боеголовки</color> для зачистки подземной части.</size> <split> <size=25>– Данная мера принята во имя сохранения и чистоты нашего мира.</size> <split> <size=25><color=#D4AF37>«Мы умираем во тьме, чтобы вы жили при свете»</color></size><size=0> $pitch_0.4 .g4 $pitch_0.5 .g4 $pitch_0.95 . central core system error . .g3 attention . new earth protocol is now active . this facility is a lost cause . facility lockdown and shutdown initiated . all facility gates are secured . anomaly escape is stopped . the underground section of this facility will be detonated . alpha warhead emergency detonation sequence engaged . this action is for the preservation and purity of our world . we die in the dark so people can live in the light . secure . contain . protect . . $pitch_0.5 .g4 $pitch_0.4 .g4
-> ```
-
 ---
 
 ### 💾 Модуль публичного оповещения — PAS
