@@ -157,6 +157,11 @@ function parseUnityRichText(command, strict) {
         return htmlPreview;
     }
 
+    // The word-count prefix can include a leading <split>; it must not render as a stray <hr> above the first block.
+    cleanText = cleanText
+        .replace(/^(?:\s*<split>\s*)+/i, "")
+        .replace(/(?:\s*<split>\s*)+$/i, "");
+
     let htmlPreview = cleanText
         .replace(/<align=center>/gi, '<div style="text-align:center;">')
         .replace(/<\/align>/gi, '</div>')
