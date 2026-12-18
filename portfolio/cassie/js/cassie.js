@@ -181,6 +181,46 @@ function normalize(text) {
     return text.toLowerCase().replace(/ё/g, 'е');
 }
 
+// Light Russian suffix stripping gives prefix matching without a full stemmer
+// (e.g. "отказ" matches "отказано", "тревога" matches "тревогу").
+function stemSearchToken(token) {
+    const stemmed = token.replace(/(?:иями|ями|ами|иях|ях|ах|ыми|ими|ого|его|ому|ему|ую|юю|ая|яя|ое|ее|ые|ие|ой|ей|ый|ий|ых|их|ом|ем|ам|ям|ов|ев|ию|ия|ии|ать|ять|ить|еть|уть|ться|ется|ются|ился|илась|ились|ание|ания|аний|ение|ения|ений|ость|ости|а|я|о|е|ы|и|у|ю|ь)$/, "");
+    return stemmed.length >= 2 ? stemmed : token;
+}
+
+function searchTokens(text, stem = true) {
+    const words = normalize(text).match(/[a-zа-я0-9]+/g) || [];
+    return stem ? words.map(stemSearchToken) : words;
+}
+
+function containsAllTokens(haystackTokens, queryTokens) {
+    return queryTokens.every(q => haystackTokens.some(word => word.includes(q)));
+}
+
+function filterBySearch(items, query) {
+    const stemQuery = searchTokens(query);
+    const rawQuery = searchTokens(query, false);
+    if (!stemQuery.length) return items;
+
+    const textHits = items.filter(item =>
+        containsAllTokens(searchTokens((item.title || "") + " " + (item.command || "")), stemQuery)
+    );
+    // Exact metadata words keep "dmm"/"pas" working without letting stems like "принят" hit "принятия решений".
+    const metaHits = items.filter(item => {
+        const meta = new Set(searchTokens([item.module || "", item.category || "", item.section || ""].join(" "), false));
+        return rawQuery.every(q => meta.has(q));
+    });
+    const primary = new Set([...textHits, ...metaHits]);
+    if (primary.size) return items.filter(item => primary.has(item));
+
+    // Category keywords are broad; use them only when the query matches no message text.
+    return items.filter(item => {
+        const tags = ((cassieTags.categories && cassieTags.categories[item.category]) || [])
+            .concat((cassieTags.modules && cassieTags.modules[item.module]) || []);
+        return containsAllTokens(searchTokens(tags.join(" ")), stemQuery);
+    });
+}
+
 async function copyText(text, onSuccess) {
     try {
         await navigator.clipboard.writeText(text);
@@ -270,17 +310,11 @@ function render() {
     const contentArea = document.getElementById("content-area");
     contentArea.innerHTML = "";
 
-    const nf = normalize(searchFilter);
     const grouped = {};
+    const sectionItems = globalCassieData.filter(item => !sectionFilter || item.section === sectionFilter);
+    const matchedItems = searchFilter.trim() ? filterBySearch(sectionItems, searchFilter) : sectionItems;
 
-    globalCassieData.forEach(item => {
-        if (sectionFilter && item.section !== sectionFilter) return;
-        if (searchFilter) {
-            const tags = ((cassieTags.categories && cassieTags.categories[item.category]) || []).concat((cassieTags.modules && cassieTags.modules[item.module]) || []);
-            const hay = normalize(item.title + " " + item.command + " " + (item.module || "") + " " + (item.category || "") + " " + tags.join(" "));
-            if (!hay.includes(nf)) return;
-        }
-
+    matchedItems.forEach(item => {
         const key = item.section || "Стандартные";
         if (!grouped[key]) {
             grouped[key] = [];
