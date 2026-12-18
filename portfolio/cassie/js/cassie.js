@@ -1,5 +1,5 @@
 let globalCassieData = [];
-let cassieTags = { categories: {}, modules: {} };
+let cassieTags = { messages: {} };
 let searchFilter = "";
 let sectionFilter = "";
 
@@ -42,12 +42,15 @@ function fetchAndRender() {
     const contentArea = document.getElementById("content-area");
 
     const sources = ['data/cassie_standard.md', 'data/cassie_reglament.md'];
-    fetch('data/cassie_tags.json').then(r => r.ok ? r.json() : null).then(j => { if (j) cassieTags = j; }).catch(() => {});
-    Promise.all(sources.map(url => fetch(url).then(r => {
+    const tagsPromise = fetch('data/cassie_tags.json')
+        .then(r => r.ok ? r.json() : { messages: {} })
+        .catch(() => ({ messages: {} }));
+    Promise.all([tagsPromise, ...sources.map(url => fetch(url).then(r => {
         if (!r.ok) throw new Error((currentLanguage === 'en' ? 'Failed to load ' : 'Ошибка загрузки ') + url + ' (' + (currentLanguage === 'en' ? 'Status' : 'Статус') + ': ' + r.status + ')');
         return r.text();
-    })))
-    .then(results => {
+    }))])
+    .then(([tags, ...results]) => {
+        cassieTags = tags || { messages: {} };
         globalCassieData = results.flatMap(text => parseMarkdown(text));
         buildSectionTabs();
         render();
@@ -194,7 +197,11 @@ function searchTokens(text, stem = true) {
 }
 
 function containsAllTokens(haystackTokens, queryTokens) {
-    return queryTokens.every(q => haystackTokens.some(word => word.includes(q)));
+    return queryTokens.every(q => haystackTokens.some(word => word.startsWith(q)));
+}
+
+function getMessageTags(item) {
+    return (cassieTags.messages && cassieTags.messages[item.title]) || [];
 }
 
 function filterBySearch(items, query) {
@@ -203,22 +210,15 @@ function filterBySearch(items, query) {
     if (!stemQuery.length) return items;
 
     const textHits = items.filter(item =>
-        containsAllTokens(searchTokens((item.title || "") + " " + (item.command || "")), stemQuery)
+        containsAllTokens(searchTokens((item.title || "") + " " + (item.command || "") + " " + getMessageTags(item).join(" ")), stemQuery)
     );
     // Exact metadata words keep "dmm"/"pas" working without letting stems like "принят" hit "принятия решений".
     const metaHits = items.filter(item => {
         const meta = new Set(searchTokens([item.module || "", item.category || "", item.section || ""].join(" "), false));
         return rawQuery.every(q => meta.has(q));
     });
-    const primary = new Set([...textHits, ...metaHits]);
-    if (primary.size) return items.filter(item => primary.has(item));
-
-    // Category keywords are broad; use them only when the query matches no message text.
-    return items.filter(item => {
-        const tags = ((cassieTags.categories && cassieTags.categories[item.category]) || [])
-            .concat((cassieTags.modules && cassieTags.modules[item.module]) || []);
-        return containsAllTokens(searchTokens(tags.join(" ")), stemQuery);
-    });
+    const matched = new Set([...textHits, ...metaHits]);
+    return items.filter(item => matched.has(item));
 }
 
 async function copyText(text, onSuccess) {
@@ -408,7 +408,7 @@ function render() {
                 cmdSection.appendChild(copyBtn);
                 card.appendChild(cmdSection);
 
-                const tagList = ((cassieTags.categories && cassieTags.categories[item.category]) || []).concat((cassieTags.modules && cassieTags.modules[item.module]) || []).filter((v, i, a) => a.indexOf(v) === i).slice(0, 6);
+                const tagList = getMessageTags(item).filter((v, i, a) => a.indexOf(v) === i);
                 if (tagList.length) {
                     const tagsRow = document.createElement("div");
                     tagsRow.className = "md3-card__tags";
