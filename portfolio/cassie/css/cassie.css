@@ -471,7 +471,9 @@
 
 .md3-card__command-code {
     flex: 1;
-    font-family: ui-monospace, monospace;
+    /* Generic `monospace` is locale-dependent in Chromium: switching html[lang] swapped
+       Consolas for Courier New. Explicit fonts keep the command width identical in RU/EN. */
+    font-family: Consolas, 'Cascadia Mono', Menlo, 'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace;
     font-size: 0.8rem;
     color: var(--md-sys-color-primary);
     white-space: nowrap;
@@ -512,7 +514,12 @@
     cursor: pointer;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
+    /* Wide enough for the longest label ("Скопировано") so the code area does not resize on
+       language switch or after copying. */
+    min-width: 12.5em;
+    flex-shrink: 0;
     white-space: nowrap;
     transition: background-color var(--md-transition-duration) var(--md-transition-bounce),
                 color var(--md-transition-duration) var(--md-transition-bounce),
