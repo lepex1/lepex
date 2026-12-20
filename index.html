@@ -37,24 +37,7 @@
             <circle class="boot-spinner-arc" cx="24" cy="24" r="20"></circle>
         </svg>
     </div>
-    <header class="md3-top-app-bar">
-        <div class="md3-top-bar-container">
-            <div class="md3-top-bar-left">
-                <div class="md3-back-link-placeholder"></div>
-                <div class="md3-brand">
-                    <span class="material-symbols-outlined brand-icon">account_circle</span>
-                    <span class="brand-name">lepex</span>
-                    <img src="/assets/previews/gif-themes/ursa.gif" class="gif-switcher" id="clickable-gif" alt="theme switcher" data-label-ru="Переключить тему" data-label-en="Switch color theme">
-                </div>
-            </div>
-            <div class="md3-app-bar-actions">
-                <button class="md3-pill-button" id="lang-toggle" aria-label="Toggle language" data-label-ru="Переключить язык" data-label-en="Switch language">
-                    <span class="material-symbols-outlined btn-icon-leading">translate</span>
-                    <span class="lang-text">EN</span>
-                </button>
-            </div>
-        </div>
-    </header>
+    <!-- @include header {"icon":"account_circle","nameRu":"lepex","nameEn":"lepex"} -->
 
     <div class="page-content">
         <main class="md3-main-content">
@@ -126,11 +109,7 @@
                 </div>
             </main>
 
-            <footer class="md3-footer">
-                <p class="footer-text">lepex &copy; <span id="year"></span></p>
-<p class="footer-email i18n-container"><span class="lang-ru">Почта: <a href="mailto:lepexmail@gmail.com">lepexmail@gmail.com</a></span><span class="lang-en">Email: <a href="mailto:lepexmail@gmail.com">lepexmail@gmail.com</a></span></p>
-
-            </footer>
+            <!-- @include footer -->
         </div>
 
     <script src="js/core.js"></script>

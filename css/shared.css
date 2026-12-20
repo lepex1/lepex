@@ -364,20 +364,23 @@ html:not([data-lang]) .i18n-container > .lang-en {
     margin-bottom: 0.5rem;
 }
 
-.footer-email {
+.footer-email,
+.footer-repo {
     font-size: 0.85rem;
     color: var(--md-sys-color-on-surface-variant);
     margin-bottom: 0.5rem;
 }
 
-.footer-email a {
+.footer-email a,
+.footer-repo a {
     color: var(--md-sys-color-primary);
     text-decoration: none;
     font-weight: 500;
     overflow-wrap: anywhere;
 }
 
-.footer-email a:hover {
+.footer-email a:hover,
+.footer-repo a:hover {
     text-decoration: underline;
 }
 
